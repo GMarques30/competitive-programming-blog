@@ -1,16 +1,57 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:ui="http://java.sun.com/jsf/facelets"
     xmlns:f="http://java.sun.com/jsf/core" xmlns:h="http://java.sun.com/jsf/html"
-    xmlns:pt="http://xmlns.jcp.org/jsf/passthrough"
 >
 <h:head>
     <title>Programação Competitiva - Blog</title>
-    
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://uicdn.toast.com/editor/latest/toastui-editor.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </h:head>
-<h:body>
-    <h1>Publicar novo conteúdo</h1>
+<h:body class="antialiased">
+    <div
+        class="grid gap-6 max-w-screen-xl mx-auto px-4 py-8
+                grid-cols-4 sm:grid-cols-8 lg:grid-cols-12"
+    >
+        <div class="col-span-4 md:col-span-8 lg:col-span-12 mx-auto">
+            <h1 class="text-3xl font-semibold mb-6">Publicar novo conteúdo</h1>
+            <h:form id="postForm">
+                <div class="mb-4">
+                    <h:outputLabel for="title" class="block font-semibold mb-1" value="Título" />
+                    <h:inputText id="title"
+                        class="w-full p-2 border border-gray-300 rounded bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-300"
+                        placeholder="e.g. Dynamic programming"
+                    />
+                </div>
+                <div class="mb-4">
+                    <h:outputLabel for="editor" class="block font-semibold mb-1" value="Conteúdo" />
+                    <div id="editor" class="bg-gray-100 rounded"></div>
+                    <h:inputHidden id="content" />
+                </div>
+                <div class="flex justify-end mt-8">
+                    <h:commandButton class="text-gray-500 hover:underline mr-2 py-2 px-5 rounded" value="Cancelar" />
+                    <h:commandButton class="bg-blue-600 text-white py-1 px-5 rounded hover:bg-blue-700" value="Publicar" />
+                </div>
+            </h:form>
+        </div>
+    </div>
+    <script src="https://uicdn.toast.com/editor/latest/toastui-editor-all.min.js"></script>
+    <script>
+        const editor = new toastui.Editor({
+            el: document.querySelector('#editor'),
+            height: '600px',
+            initialEditType: 'markdown',
+            previewStyle: 'tab',
+            hideModeSwitch: true
+        });
+
+        const form = document.querySelector('#postForm');
+        form.addEventListener('submit', () => {
+            document.querySelector('#postForm\\:content').value = editor.getMarkdown();
+        });
+        console.log(editor.getMarkdown());
+    </script>
 </h:body>
 </html>
